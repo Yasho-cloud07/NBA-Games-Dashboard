@@ -6,7 +6,6 @@
 
 USE sports_engagement_proj;
 
--- Sahej
 CREATE TABLE IF NOT EXISTS league (
   league_id INT AUTO_INCREMENT PRIMARY KEY,
   code VARCHAR(16) NOT NULL UNIQUE,
@@ -63,7 +62,6 @@ CREATE TABLE IF NOT EXISTS play (
 ) ENGINE=InnoDB;
 
 
--- Yashoneel
 DROP VIEW IF EXISTS stg_teams;
 CREATE VIEW stg_teams AS
 SELECT
@@ -104,7 +102,7 @@ SELECT
 FROM pbp2023
 WHERE TRIM(COALESCE(team,'')) <> '';
 
--- Sahej
+
 INSERT INTO league(code, name)
 VALUES ('NBA','National Basketball Association')
 ON DUPLICATE KEY UPDATE name = VALUES(name);
@@ -153,8 +151,7 @@ ON DUPLICATE KEY UPDATE
   away_team_id = src.away_team_id,
   venue        = src.venue;
   
-  
--- Yashoneel
+
 INSERT INTO player(player_id, team_id, name, position)
 SELECT sp.id, NULL, sp.name, NULL
 FROM stg_players sp
@@ -181,7 +178,7 @@ WHERE s.team_abbr IN (th.code, ta.code);
    CRUD DEMO (Create/Read/Update/Delete)
    =========================== */
    
--- Sahej
+
 INSERT INTO game (game_id, league_id, season, date_utc, home_team_id, away_team_id, venue)
 SELECT src.game_id, src.league_id, src.season, src.date_utc, src.home_team_id, src.away_team_id, src.venue
 FROM (
@@ -211,7 +208,7 @@ ON DUPLICATE KEY UPDATE team_id=VALUES(team_id), name=VALUES(name);
 INSERT INTO play(game_id, event_idx, clock_text, team_id, play_type, home_score, away_score, score_diff_post, notes)
 SELECT 999001, 1, '12:00', (SELECT team_id FROM team WHERE code='TEST'), 'two_pt_made', 2, 0, 2, 'First bucket';
 
--- Yashoneel
+
 SELECT g.game_id, g.date_utc, ht.code AS home, at.code AS away,
        COUNT(p.play_id) AS total_plays,
        MAX(p.home_score) AS final_home, MAX(p.away_score) AS final_away
@@ -239,7 +236,7 @@ DELETE FROM play WHERE game_id=999001 AND event_idx=1;
 	Analysis queries
    =========================== */
 
--- Sahej
+
 -- Top 10 games by play count
 SELECT g.game_id, g.date_utc, ht.code AS home, at.code AS away, COUNT(*) AS play_count
 FROM play p
