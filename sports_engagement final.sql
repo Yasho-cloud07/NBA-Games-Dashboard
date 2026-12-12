@@ -1,8 +1,7 @@
 /* ============================================================
    Sports Engagement Project — Build + ETL + CRUD
    Ownership:
-     - Sahej      → schema (league, player, play), some staging + ETL, CRUD create/read
-     - Yashoneel  → schema (team, game), some staging + ETL, CRUD update/delete, analytics
+     - Yashoneel  → schema (team, game), some staging + ETL, CRUD update/delete, analytics, (league, player, play), some staging + ETL, CRUD create/read
    ============================================================ */
 
 USE sports_engagement_proj;
