@@ -1,6 +1,6 @@
 /* ============================================================
    Sports Engagement Project: Build + ETL + CRUD
-   Course project by a team of two.
+   
    My part: staging views and ETL, update/delete, analytics.
    Revised December 2026: generated column, CHECK constraints,
    unique event order, repeatable play load.
