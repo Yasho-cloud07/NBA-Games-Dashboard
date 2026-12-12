@@ -4,7 +4,6 @@ A MySQL database for NBA games and play-by-play data, with the results published
 
 **Live dashboard:** https://public.tableau.com/views/SportsEngagement/SportsEngagement
 
-Course project for Advanced Database Systems, Fall 2025, built by a team of two.
 
 ## My contributions
 
